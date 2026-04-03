@@ -28,7 +28,7 @@ export default function DashboardProgressPage() {
 <div className="w-24 h-24 relative">
 <svg className="w-full h-full transform -rotate-90">
 <circle className="text-secondary-container" cx="48" cy="48" fill="transparent" r="40" stroke="currentColor" strokeWidth="8"></circle>
-<circle className="text-primary-container" cx="48" cy="48" fill="transparent" r="40" stroke="currentColor" stroke-dasharray="251.2" stroke-dashoffset="62.8" strokeWidth="8"></circle>
+<circle className="text-primary-container" cx="48" cy="48" fill="transparent" r="40" stroke="currentColor" strokeDasharray="251.2" strokeDashoffset="62.8" strokeWidth="8"></circle>
 </svg>
 </div>
 </div>

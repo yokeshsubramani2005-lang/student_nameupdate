@@ -1,0 +1,59 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  name      String   @default("Peter Parker")
+  rank      String   @default("Gold IV")
+  semester  String   @default("7TH")
+  cgpa      String   @default("8.9")
+  xp        Int      @default(980)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  assets    Asset[]
+}
+
+model Asset {
+  id        String   @id @default(cuid())
+  name      String
+  sizeBytes Int
+  type      String   @default("PDF")
+  url       String
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  createdAt DateTime @default(now())
+}
+
+model Squad {
+  id          String   @id @default(cuid())
+  name        String
+  mission     String
+  memberCount Int      @default(1)
+  status      String   @default("ACTIVE MISSION")
+  createdAt   DateTime @default(now())
+}
+
+model Sprint {
+  id        String      @id @default(cuid())
+  topic     String
+  days      SprintDay[]
+  createdAt DateTime    @default(now())
+}
+
+model SprintDay {
+  id          String   @id @default(cuid())
+  sprint      Sprint   @relation(fields: [sprintId], references: [id])
+  sprintId    String
+  dayNumber   Int
+  topic       String
+  description String
+  icon        String
+  status      String   @default("locked")
+}

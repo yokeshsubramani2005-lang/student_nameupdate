@@ -1,3 +1,4 @@
+import Link from 'next/link';
 export default function RegisterPage() {
   return (
     <div className="bg-background text-on-background font-body min-h-screen hero-gradient selection:bg-primary/30">
@@ -37,7 +38,7 @@ export default function RegisterPage() {
 <h2 className="font-headline text-3xl font-bold tracking-tight mb-2 uppercase">Create Account</h2>
 <p className="text-on-surface-variant font-medium">Equip yourself with the ultimate tactical HUD.</p>
 </header>
-<form className="space-y-6" >
+<form className="space-y-6">
 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
 <div className="space-y-2 group">
 <label className="block text-xs font-bold tracking-[0.1em] text-on-surface-variant uppercase ml-1">Full Name</label>
@@ -79,12 +80,12 @@ export default function RegisterPage() {
 </div>
 </div>
 <div className="pt-6">
-<button className="w-full group relative overflow-hidden bg-gradient-to-br from-primary to-primary-container p-px rounded-xl transition-all hover:scale-[1.02] active:scale-95 shadow-[0_8px_20px_rgba(255,84,78,0.3)]">
+<Link href="/dashboard" className="w-full group relative overflow-hidden bg-gradient-to-br from-primary to-primary-container p-px rounded-xl transition-all hover:scale-[1.02] active:scale-95 shadow-[0_8px_20px_rgba(255,84,78,0.3)] block">
 <div className="relative bg-transparent py-4 rounded-[11px] flex items-center justify-center gap-3">
 <span className="font-headline font-extrabold tracking-[0.2em] text-on-primary-container">SIGN UP</span>
 <span className="material-symbols-outlined text-on-primary-container group-hover:translate-x-1 transition-transform">bolt</span>
 </div>
-</button>
+</Link>
 </div>
 </form>
 <footer className="mt-10 flex flex-col items-center gap-6">
@@ -103,7 +104,7 @@ export default function RegisterPage() {
 </div>
 <p className="text-on-surface-variant text-sm font-medium">
                         Already have an account? 
-                        <a className="text-tertiary font-bold hover:underline underline-offset-4 ml-1" href="#">Login</a>
+                        <Link className="text-tertiary font-bold hover:underline underline-offset-4 ml-1" href="/login">Login</Link>
 </p>
 </footer>
 </section>

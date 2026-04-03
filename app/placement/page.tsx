@@ -1,4 +1,14 @@
+"use client";
+import Link from 'next/link';
+import { useState } from 'react';
+
 export default function PlacementPage() {
+  const [applied, setApplied] = useState<Record<string, boolean>>({});
+  const [analyzed, setAnalyzed] = useState<Record<string, boolean>>({});
+
+  const toggleApply = (company: string) => setApplied(prev => ({...prev, [company]: true}));
+  const toggleAnalyze = (company: string) => setAnalyzed(prev => ({...prev, [company]: true}));
+
   return (
     <div className="bg-background text-on-background font-body selection:bg-primary-container selection:text-white">
       
@@ -12,10 +22,10 @@ export default function PlacementPage() {
 <h1 className="font-['Space_Grotesk'] font-bold tracking-tighter uppercase text-xl font-black tracking-widest text-[#ff544e]">STRATEGY HUB</h1>
 </div>
 <div className="hidden md:flex gap-8">
-<a className="font-['Space_Grotesk'] font-bold tracking-tighter uppercase text-[#ffb3ad] transition-colors" href="#">HQ</a>
-<a className="font-['Space_Grotesk'] font-bold tracking-tighter uppercase text-neutral-400 hover:text-[#ffb3ad] transition-colors" href="#">INTEL</a>
-<a className="font-['Space_Grotesk'] font-bold tracking-tighter uppercase text-neutral-400 hover:text-[#ffb3ad] transition-colors" href="#">DANGER ROOM</a>
-<a className="font-['Space_Grotesk'] font-bold tracking-tighter uppercase text-neutral-400 hover:text-[#ffb3ad] transition-colors" href="#">MISSION</a>
+<Link className="font-['Space_Grotesk'] font-bold tracking-tighter uppercase text-[#ffb3ad] transition-colors" href="/dashboard">HQ</Link>
+<Link className="font-['Space_Grotesk'] font-bold tracking-tighter uppercase text-neutral-400 hover:text-[#ffb3ad] transition-colors" href="/placement">INTEL</Link>
+<Link className="font-['Space_Grotesk'] font-bold tracking-tighter uppercase text-neutral-400 hover:text-[#ffb3ad] transition-colors" href="/materials">DANGER ROOM</Link>
+<Link className="font-['Space_Grotesk'] font-bold tracking-tighter uppercase text-neutral-400 hover:text-[#ffb3ad] transition-colors" href="/schedule">MISSION</Link>
 </div>
 <button className="material-symbols-outlined text-[#ffb3ad] scale-95 transition-transform" data-icon="smart_toy">smart_toy</button>
 </div>
@@ -32,11 +42,11 @@ export default function PlacementPage() {
 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 w-full md:w-auto">
 <div className="space-y-2">
 <label className="font-label text-xs font-bold uppercase tracking-widest text-on-surface-variant">Current Semester</label>
-<input className="w-full md:w-32 bg-surface-container-highest border-none focus:ring-0 focus:border-b-2 focus:border-tertiary text-on-surface font-headline font-bold text-lg p-3 rounded-lg" type="text" value="7TH"/>
+<input className="w-full md:w-32 bg-surface-container-highest border-none focus:ring-0 focus:border-b-2 focus:border-tertiary text-on-surface font-headline font-bold text-lg p-3 rounded-lg" type="text" defaultValue="7TH"/>
 </div>
 <div className="space-y-2">
 <label className="font-label text-xs font-bold uppercase tracking-widest text-on-surface-variant">Current CGPA</label>
-<input className="w-full md:w-32 bg-surface-container-highest border-none focus:ring-0 focus:border-b-2 focus:border-tertiary text-on-surface font-headline font-bold text-lg p-3 rounded-lg" type="text" value="8.9"/>
+<input className="w-full md:w-32 bg-surface-container-highest border-none focus:ring-0 focus:border-b-2 focus:border-tertiary text-on-surface font-headline font-bold text-lg p-3 rounded-lg" type="text" defaultValue="8.9"/>
 </div>
 </div>
 </div>
@@ -65,8 +75,8 @@ export default function PlacementPage() {
 <div className="h-full bg-tertiary shadow-[0_0_10px_#e9c400] w-[98%]"></div>
 </div>
 <div className="flex gap-3">
-<button className="hero-gradient px-6 py-2 rounded-lg font-headline font-bold text-xs text-on-primary-container uppercase tracking-wider power-glow-primary active:scale-95 transition-all">Apply Mission</button>
-<button className="bg-surface-container-high px-6 py-2 rounded-lg font-headline font-bold text-xs text-on-surface uppercase tracking-wider ghost-border">Intel Details</button>
+<button onClick={() => toggleApply('STARK')} className={`hero-gradient px-6 py-2 rounded-lg font-headline font-bold text-xs text-on-primary-container uppercase tracking-wider transition-all ${applied['STARK'] ? 'opacity-50' : 'power-glow-primary active:scale-95'}`}>{applied['STARK'] ? 'MISSION LOCKED' : 'Apply Mission'}</button>
+<button onClick={() => toggleAnalyze('STARK')} className="bg-surface-container-high px-6 py-2 rounded-lg font-headline font-bold text-xs text-on-surface uppercase tracking-wider ghost-border">{analyzed['STARK'] ? 'INTEL ACQUIRED' : 'Intel Details'}</button>
 </div>
 </div>
 {/* Pym Tech Card */}
@@ -80,7 +90,7 @@ export default function PlacementPage() {
 <h3 className="font-headline text-xl font-bold">Quantum Dev</h3>
 <span className="font-headline font-bold text-tertiary">84%</span>
 </div>
-<button className="w-full py-2 bg-secondary-container rounded-lg font-headline text-xs font-bold uppercase tracking-widest hover:bg-primary-container transition-colors">Analyze</button>
+<button onClick={() => toggleAnalyze('PYM')} className={`w-full py-2 rounded-lg font-headline text-xs font-bold uppercase tracking-widest transition-colors ${analyzed['PYM'] ? 'bg-primary-container text-on-primary-container' : 'bg-secondary-container hover:bg-primary-container'}`}>{analyzed['PYM'] ? 'ANALYSIS COMPLETE' : 'Analyze'}</button>
 </div>
 {/* Oscorp Card */}
 <div className="group relative overflow-hidden rounded-xl bg-surface-container-low ghost-border p-6 transition-all hover:scale-[1.01]">
@@ -92,7 +102,7 @@ export default function PlacementPage() {
 </div>
 <h3 className="font-headline text-xl font-bold mb-1">OSCORP CORP</h3>
 <p className="text-on-surface-variant text-xs mb-6">Bio-Genetics Internship</p>
-<button className="w-full py-2 bg-secondary-container rounded-lg font-headline text-xs font-bold uppercase tracking-widest hover:bg-primary-container transition-colors">Analyze</button>
+<button onClick={() => toggleAnalyze('OSCORP')} className={`w-full py-2 rounded-lg font-headline text-xs font-bold uppercase tracking-widest transition-colors ${analyzed['OSCORP'] ? 'bg-primary-container text-on-primary-container' : 'bg-secondary-container hover:bg-primary-container'}`}>{analyzed['OSCORP'] ? 'ANALYSIS COMPLETE' : 'Analyze'}</button>
 </div>
 {/* Baxter Building Card */}
 <div className="group relative overflow-hidden rounded-xl bg-surface-container-low ghost-border p-6 transition-all hover:scale-[1.01]">
@@ -104,7 +114,7 @@ export default function PlacementPage() {
 </div>
 <h3 className="font-headline text-xl font-bold mb-1">BAXTER HUB</h3>
 <p className="text-on-surface-variant text-xs mb-6">Structural Defense Lab</p>
-<button className="w-full py-2 bg-secondary-container rounded-lg font-headline text-xs font-bold uppercase tracking-widest hover:bg-primary-container transition-colors">Analyze</button>
+<button onClick={() => toggleAnalyze('BAXTER')} className={`w-full py-2 rounded-lg font-headline text-xs font-bold uppercase tracking-widest transition-colors ${analyzed['BAXTER'] ? 'bg-primary-container text-on-primary-container' : 'bg-secondary-container hover:bg-primary-container'}`}>{analyzed['BAXTER'] ? 'ANALYSIS COMPLETE' : 'Analyze'}</button>
 </div>
 {/* Wakanda Card */}
 <div className="group relative overflow-hidden rounded-xl bg-surface-container-low ghost-border p-6 transition-all hover:scale-[1.01]">
@@ -116,7 +126,7 @@ export default function PlacementPage() {
 </div>
 <h3 className="font-headline text-xl font-bold mb-1">WAKANDA DESIGN</h3>
 <p className="text-on-surface-variant text-xs mb-6">Vibranium Logistics</p>
-<button className="w-full py-2 bg-secondary-container rounded-lg font-headline text-xs font-bold uppercase tracking-widest hover:bg-primary-container transition-colors">Analyze</button>
+<button onClick={() => toggleAnalyze('WAKANDA')} className={`w-full py-2 rounded-lg font-headline text-xs font-bold uppercase tracking-widest transition-colors ${analyzed['WAKANDA'] ? 'bg-primary-container text-on-primary-container' : 'bg-secondary-container hover:bg-primary-container'}`}>{analyzed['WAKANDA'] ? 'ANALYSIS COMPLETE' : 'Analyze'}</button>
 </div>
 </div>
 </section>
@@ -204,22 +214,22 @@ export default function PlacementPage() {
 </button>
 {/* BottomNavBar */}
 <nav className="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-6 pt-3 bg-[#0e0e11]/90 backdrop-blur-lg border-t border-[#5b403d]/20 z-50 rounded-t-[1.5rem] shadow-[0_-8px_30px_rgba(0,0,0,0.5)]">
-<div className="flex flex-col items-center justify-center bg-gradient-to-tr from-[#ff544e] to-[#ffb3ad] text-white rounded-xl px-4 py-1.5 shadow-[0_0_15px_rgba(255,84,78,0.4)] active:scale-90 transition-all duration-200">
+<Link href="/dashboard" className="flex flex-col items-center justify-center bg-gradient-to-tr from-[#ff544e] to-[#ffb3ad] text-white rounded-xl px-4 py-1.5 shadow-[0_0_15px_rgba(255,84,78,0.4)] active:scale-90 transition-all duration-200">
 <span className="material-symbols-outlined" data-icon="grid_view">grid_view</span>
 <span className="font-['Plus_Jakarta_Sans'] text-[10px] font-bold uppercase tracking-widest">HQ</span>
-</div>
-<div className="flex flex-col items-center justify-center text-neutral-500 hover:text-[#ffb3ad] active:scale-90 transition-all duration-200">
+</Link>
+<Link href="/placement" className="flex flex-col items-center justify-center text-neutral-500 hover:text-[#ffb3ad] active:scale-90 transition-all duration-200">
 <span className="material-symbols-outlined" data-icon="rocket_launch">rocket_launch</span>
 <span className="font-['Plus_Jakarta_Sans'] text-[10px] font-bold uppercase tracking-widest">INTEL</span>
-</div>
-<div className="flex flex-col items-center justify-center text-neutral-500 hover:text-[#ffb3ad] active:scale-90 transition-all duration-200">
+</Link>
+<Link href="/materials" className="flex flex-col items-center justify-center text-neutral-500 hover:text-[#ffb3ad] active:scale-90 transition-all duration-200">
 <span className="material-symbols-outlined" data-icon="psychology">psychology</span>
 <span className="font-['Plus_Jakarta_Sans'] text-[10px] font-bold uppercase tracking-widest">DANGER ROOM</span>
-</div>
-<div className="flex flex-col items-center justify-center text-neutral-500 hover:text-[#ffb3ad] active:scale-90 transition-all duration-200">
+</Link>
+<Link href="/schedule" className="flex flex-col items-center justify-center text-neutral-500 hover:text-[#ffb3ad] active:scale-90 transition-all duration-200">
 <span className="material-symbols-outlined" data-icon="event_upcoming">event_upcoming</span>
 <span className="font-['Plus_Jakarta_Sans'] text-[10px] font-bold uppercase tracking-widest">MISSION</span>
-</div>
+</Link>
 </nav>
 
     </div>

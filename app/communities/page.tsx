@@ -1,18 +1,32 @@
+"use client";
+import Link from 'next/link';
+import { initiateSquad, getSquads } from '../actions';
+import { useState, useEffect } from 'react';
+
 export default function CommunitiesPage() {
+  const [squads, setSquads] = useState<any[]>([]);
+  useEffect(() => {
+    getSquads().then(setSquads);
+  }, []);
+  const handleInitiate = async () => {
+    await initiateSquad();
+    alert('New Squad Initiated and tracked in Data Core!');
+    getSquads().then(setSquads);
+  };
   return (
     <div className="bg-background text-on-background font-body selection:bg-primary-container selection:text-white">
       
 {/* Top Navigation */}
 <nav className="bg-zinc-950/80 backdrop-blur-xl fixed top-0 w-full z-50 shadow-[0_0_15px_rgba(255,179,173,0.1)] flex justify-between items-center px-6 h-16 w-full">
-<div className="flex items-center gap-4">
+<Link href="/communities" className="flex items-center gap-4">
 <span className="material-symbols-outlined text-red-500 hover:bg-zinc-800/50 hover:scale-105 transition-all active:scale-95 duration-150 cursor-pointer">menu</span>
 <span className="font-['Space_Grotesk'] tracking-widest uppercase font-black italic text-xl text-red-500">STARK ACADEMY</span>
-</div>
+</Link>
 <div className="flex items-center gap-6">
 <div className="hidden md:flex gap-8">
-<span className="font-['Space_Grotesk'] tracking-tighter uppercase font-bold text-zinc-400 hover:text-red-400 transition-all cursor-pointer">HQ</span>
-<span className="font-['Space_Grotesk'] tracking-tighter uppercase font-bold text-yellow-400">SQUADS</span>
-<span className="font-['Space_Grotesk'] tracking-tighter uppercase font-bold text-zinc-400 hover:text-red-400 transition-all cursor-pointer">INTEL</span>
+<Link href="/dashboard" className="font-['Space_Grotesk'] tracking-tighter uppercase font-bold text-zinc-400 hover:text-red-400 transition-all cursor-pointer">HQ</Link>
+<Link href="/communities" className="font-['Space_Grotesk'] tracking-tighter uppercase font-bold text-yellow-400">SQUADS</Link>
+<Link href="/materials" className="font-['Space_Grotesk'] tracking-tighter uppercase font-bold text-zinc-400 hover:text-red-400 transition-all cursor-pointer">INTEL</Link>
 </div>
 <span className="material-symbols-outlined text-red-500 hover:bg-zinc-800/50 hover:scale-105 transition-all active:scale-95 duration-150 cursor-pointer">search</span>
 </div>
@@ -46,68 +60,23 @@ export default function CommunitiesPage() {
 <h3 className="font-headline text-2xl font-bold uppercase tracking-tight">JOINED SQUADS</h3>
 </div>
 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-{/* SQUAD CARD 1 */}
-<div className="bg-surface-container-low rounded-xl overflow-hidden group kinetic-card-hover transition-all border border-outline-variant/10">
-<div className="h-32 relative overflow-hidden">
-<img className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 scale-110 group-hover:scale-100" data-alt="Cyberpunk laboratory with glowing blue server racks and digital interfaces for high-tech research atmosphere" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6RUKEtR-NBPz5ZrNoOtI9TfPUNHoV29qYP4O3_lWEZXda-2HsKHT0f_UXi92MCAWd3uvvoCXKaSIKS3YiS82RisfkuEKKF4PkFcNz0bOYagSojDsymda_JdqB0VHuhPrRwzhEteI3DNArxV585hJmrig8LDLRlzqs32igznvrAyfFc3jE-5GvqQeF5RbbYNE1i_Q2JfOlxFmGAS0UoQJFZSA-rzz_4YcYUnT-ZopUaPGHzkiA1BGdiAEu6cQ1P13k_gnDfl6QiRk"/>
-<div className="absolute inset-0 bg-gradient-to-t from-surface-container-low to-transparent"></div>
-<div className="absolute bottom-3 left-4 flex gap-2">
-<span className="bg-red-600/90 px-2 py-0.5 rounded text-[10px] font-bold tracking-widest uppercase">ACTIVE MISSION</span>
-</div>
-</div>
+{squads.length === 0 && <p className="text-on-surface-variant col-span-2">No squads initiated yet.</p>}
+{squads.map(s => (
+<Link href={`/communities/${s.id}`} key={s.id} className="bg-surface-container-low rounded-xl overflow-hidden group kinetic-card-hover transition-all border border-outline-variant/10 cursor-pointer block hover:border-red-500/50">
 <div className="p-6 space-y-4">
 <div>
-<h4 className="font-headline text-xl font-bold">The Web-Slingers: Calc IV</h4>
-<p className="text-on-surface-variant text-sm mt-1">Advanced integration and vector analysis protocols.</p>
+<h4 className="font-headline text-xl font-bold">{s.name}</h4>
+<p className="text-on-surface-variant text-sm mt-1">{s.mission}</p>
 </div>
 <div className="flex items-center justify-between">
-<div className="flex -space-x-3">
-<div className="w-8 h-8 rounded-full border-2 border-surface-container-low overflow-hidden">
-<img className="w-full h-full object-cover" data-alt="Portrait of a young tech-savvy student with modern glasses and neutral expression" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPGOb43nEO1De63Sg2l2lWJGY0rf8VGt9hAeLBES33R7mQVDHC0z3LRNB1MCzlilOcqNC8tLi_Efx-RhfaoSz-kbutvHXcYAA7_4HaL9H7G8KMxLjuqq9bRRrfLgTbUTlgixb1omBQt3mq6uwvVSSqjQ7xGWuJF0iObp8OUbiD_13TzfPVCxjYDusBMK9CUX9ZOZ1m51MmheWuDvdm17BYs6U2m1NHmbYTZNEn8vRkIIUU-6CSmLUJ1mPgNPH_tfa8U2Ejf8eS2DU"/>
-</div>
-<div className="w-8 h-8 rounded-full border-2 border-surface-container-low overflow-hidden">
-<img className="w-full h-full object-cover" data-alt="Young female engineer profile with bright warm lighting and soft focus background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzKlHz5LxuCSXesYK_5WkgWasjSFDa0FuXLyjDNvGUbb33JBUnPFccad0IJsnSm0p25UBdAHyr42oRMQbZE2YJf8UrGqWkZjcBnoZjgnNrA5qE8ME94PZloB_zbMg5sV5FRwqmn0AAduFiHxNDeiL2vzEfKiJexlWgN1YuslhXAWQm6AZxCMYI7YU1scjihu6KatI8ZRzdgfDZq6IDOaxAVh4zz3fDKoZa-zdcu0cbUaU-TN7LTj3TZ-pXMaNSJYsYGTUSoOx8C9I"/>
-</div>
-<div className="w-8 h-8 rounded-full border-2 border-surface-container-low bg-surface-container-highest flex items-center justify-center">
-<span className="text-[10px] font-bold">+14</span>
+<span className="text-[10px] uppercase font-bold tracking-widest text-primary-container">ENTER SQUAD →</span>
+<button onClick={(e) => { e.preventDefault(); alert('Intel Shared'); }} className="bg-primary-container text-on-primary-container px-4 py-2 rounded-lg font-headline text-xs font-bold tracking-widest uppercase active:scale-95 transition-all">SHARE INTEL</button>
 </div>
 </div>
-<button className="bg-primary-container text-on-primary-container px-4 py-2 rounded-lg font-headline text-xs font-bold tracking-widest uppercase active:scale-95 transition-all">SHARE INTEL</button>
-</div>
-</div>
-</div>
-{/* SQUAD CARD 2 */}
-<div className="bg-surface-container-low rounded-xl overflow-hidden group kinetic-card-hover transition-all border border-outline-variant/10">
-<div className="h-32 relative overflow-hidden">
-<img className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 scale-110 group-hover:scale-100" data-alt="Digital visualization of Earth with glowing data connections and high-tech global communication nodes" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmxev2iKgYau7K7sMh-eKhDjLH--frjxcDuG-MBznwKSapBQUC5ItyUt9bkivjLEeO7hbA44OQAe183IL9dkZrkPdHSJYj234d6c4KkPyv9n4uyU3B8tsWSPKDD_W8087dXbmlQ8Fy9ESpBLIewBghMW95dCt1wcT063T3KHTZ6nfh6aQtEnb_SMr3VGUCoUyjOiVA0tesgfQSkjm8PxZ_gSXGDuLrb4cq9dUd7tYns3qPLb13tGDD5YO_9t9hP_2ES0kzbJzilbM"/>
-<div className="absolute inset-0 bg-gradient-to-t from-surface-container-low to-transparent"></div>
-<div className="absolute bottom-3 left-4 flex gap-2">
-<span className="bg-tertiary px-2 py-0.5 rounded text-[10px] font-black tracking-widest uppercase text-black">TOP PRIORITY</span>
-</div>
-</div>
-<div className="p-6 space-y-4">
-<div>
-<h4 className="font-headline text-xl font-bold">Tech Titans: AI Dev</h4>
-<p className="text-on-surface-variant text-sm mt-1">Large language model fine-tuning &amp; tactical deployment.</p>
-</div>
-<div className="flex items-center justify-between">
-<div className="flex -space-x-3">
-<div className="w-8 h-8 rounded-full border-2 border-surface-container-low overflow-hidden">
-<img className="w-full h-full object-cover" data-alt="Confident young man looking at camera with professional lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDh51uB-KwMsbOnbX9P5Ee8BQbzPhEbMPIK_SqFdO_rTLG82kzMBobRQlWIlGx6wjvi2UFKsk5V5gfbOMMGZr1_31q071p4CrLWqgrQSpUvP9HX6y7-acRqQU4io0ShDjf8ygAyqQOQvihsvYHAVZoYUDRoPV2b4F7RwvzcW-MHfhTxjy5UWXkay41O92fb4T0xI-tc7SvSsL2Ib2Df4UPhiH4Xay50_xC1yDhYCvjomEU2YRCkTruQHfkPsKVNGfSuFjXVtr2UMmw"/>
-</div>
-<div className="w-8 h-8 rounded-full border-2 border-surface-container-low overflow-hidden">
-<img className="w-full h-full object-cover" data-alt="Profile of a female student researcher in modern workspace" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCRyiGam8hJpKpb9QW_ymO_km0NXDhX1e-0vlYtnZDb4seB7WZKu3-Hj07QodHomx_rQzpXUwviapGzfhyChIgmal80XncooD74nhR8bBjRhjqOVwTmbymRVGga-VkABlB9UwIFrZEdb_ywDJ-NtHWKkgnB5F6FXDPVKy1otXJkqa4O256uziYv9IhQI2uG2fsk9gqHYEtj-6W6AFG2khZKlo0unWaLH4KAlIN6ZXFYVI2LFhYCsEW6NuHyxnxOpfjztLsWEIT1-s"/>
-</div>
-<div className="w-8 h-8 rounded-full border-2 border-surface-container-low bg-surface-container-highest flex items-center justify-center">
-<span className="text-[10px] font-bold">+28</span>
-</div>
-</div>
-<button className="bg-primary-container text-on-primary-container px-4 py-2 rounded-lg font-headline text-xs font-bold tracking-widest uppercase active:scale-95 transition-all">SHARE INTEL</button>
-</div>
-</div>
-</div>
+</Link>
+))}
 {/* CREATE NEW SQUAD PROMPT */}
-<div className="md:col-span-2 border-2 border-dashed border-outline-variant/30 rounded-xl flex flex-col items-center justify-center p-8 text-center space-y-4 hover:border-red-500/50 hover:bg-red-500/5 transition-all cursor-pointer">
+<div onClick={handleInitiate} className="md:col-span-2 border-2 border-dashed border-outline-variant/30 rounded-xl flex flex-col items-center justify-center p-8 text-center space-y-4 hover:border-red-500/50 hover:bg-red-500/5 transition-all cursor-pointer">
 <div className="w-16 h-16 rounded-full bg-surface-container-highest flex items-center justify-center group-hover:scale-110 transition-transform">
 <span className="material-symbols-outlined text-3xl text-red-500">group_add</span>
 </div>
@@ -225,15 +194,15 @@ export default function CommunitiesPage() {
 <nav className="bg-zinc-950/90 backdrop-blur-lg fixed bottom-0 w-full z-50 rounded-t-[1.5rem] border-t border-zinc-800/50 shadow-[0_-8px_20px_rgba(0,0,0,0.5)] flex justify-around items-center h-20 px-4 pb-safe">
 <div className="flex flex-col items-center justify-center text-zinc-500 opacity-70 hover:text-red-400 hover:opacity-100 cursor-pointer">
 <span className="material-symbols-outlined">home_max</span>
-<span className="font-['Plus_Jakarta_Sans'] text-[10px] font-bold tracking-widest mt-1">HQ</span>
+<Link href="/dashboard" className="font-['Plus_Jakarta_Sans'] text-[10px] font-bold tracking-widest mt-1">HQ</Link>
 </div>
 <div className="flex flex-col items-center justify-center bg-red-600/20 text-red-400 rounded-xl px-4 py-1 border-b-2 border-yellow-400 cursor-pointer">
 <span className="material-symbols-outlined">groups</span>
-<span className="font-['Plus_Jakarta_Sans'] text-[10px] font-bold tracking-widest mt-1">SQUADS</span>
+<Link href="/communities" className="font-['Plus_Jakarta_Sans'] text-[10px] font-bold tracking-widest mt-1">SQUADS</Link>
 </div>
 <div className="flex flex-col items-center justify-center text-zinc-500 opacity-70 hover:text-red-400 hover:opacity-100 cursor-pointer">
 <span className="material-symbols-outlined">bolt</span>
-<span className="font-['Plus_Jakarta_Sans'] text-[10px] font-bold tracking-widest mt-1">INTEL</span>
+<Link href="/materials" className="font-['Plus_Jakarta_Sans'] text-[10px] font-bold tracking-widest mt-1">INTEL</Link>
 </div>
 <div className="flex flex-col items-center justify-center text-zinc-500 opacity-70 hover:text-red-400 hover:opacity-100 cursor-pointer">
 <span className="material-symbols-outlined">account_circle</span>

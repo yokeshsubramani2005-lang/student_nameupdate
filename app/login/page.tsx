@@ -1,3 +1,4 @@
+import Link from 'next/link';
 export default function LoginPage() {
   return (
     <div className="bg-surface-container-lowest text-on-surface min-h-screen flex flex-col items-center justify-center relative overflow-hidden hero-gradient">
@@ -56,10 +57,10 @@ export default function LoginPage() {
 </div>
 </div>
 {/* Login Button */}
-<button className="w-full group relative flex justify-center items-center py-4 bg-gradient-to-br from-primary to-primary-container rounded-xl shadow-[0_0_20px_rgba(255,179,173,0.2)] hover:shadow-[0_0_30px_rgba(255,84,78,0.4)] active:scale-[0.98] transition-all duration-200" type="submit">
+<Link href="/dashboard" className="w-full group relative flex justify-center items-center py-4 bg-gradient-to-br from-primary to-primary-container rounded-xl shadow-[0_0_20px_rgba(255,179,173,0.2)] hover:shadow-[0_0_30px_rgba(255,84,78,0.4)] active:scale-[0.98] transition-all duration-200">
 <span className="relative z-10 font-headline font-bold text-on-primary-container tracking-widest text-lg uppercase">Login</span>
 <div className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity rounded-xl"></div>
-</button>
+</Link>
 </form>
 {/* Biometric / Alternative Logic */}
 <div className="mt-8 flex items-center gap-4">
@@ -82,7 +83,7 @@ export default function LoginPage() {
 <div className="mt-10 text-center">
 <p className="text-on-surface-variant font-body text-sm">
                 Don't have an account? 
-                <a className="ml-1 font-bold text-primary hover:text-primary-container transition-all underline decoration-primary/30 underline-offset-4" href="#">Sign Up</a>
+                <Link className="ml-1 font-bold text-primary hover:text-primary-container transition-all underline decoration-primary/30 underline-offset-4" href="/register">Sign Up</Link>
 </p>
 </div>
 </main>

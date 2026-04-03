@@ -48,7 +48,7 @@ export default function SchedulePage() {
 <div className="relative w-32 h-32 flex-shrink-0">
 <svg className="w-full h-full -rotate-90">
 <circle className="text-secondary-container" cx="64" cy="64" fill="transparent" r="58" stroke="currentColor" strokeWidth="8"></circle>
-<circle className="text-tertiary shadow-[0_0_15px_rgba(233,196,0,0.4)]" cx="64" cy="64" fill="transparent" r="58" stroke="currentColor" stroke-dasharray="364.4" stroke-dashoffset="54.6" strokeWidth="8"></circle>
+<circle className="text-tertiary shadow-[0_0_15px_rgba(233,196,0,0.4)]" cx="64" cy="64" fill="transparent" r="58" stroke="currentColor" strokeDasharray="364.4" strokeDashoffset="54.6" strokeWidth="8"></circle>
 </svg>
 <div className="absolute inset-0 flex flex-col items-center justify-center">
 <span className="text-2xl font-headline font-black text-tertiary">85%</span>

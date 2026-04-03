@@ -1,0 +1,125 @@
+{
+  "users": [],
+  "assets": [
+    {
+      "id": "1775192968432",
+      "name": "7. Run time polymorphism.pdf",
+      "sizeBytes": 163605,
+      "type": "application/pdf",
+      "url": "/uploads/7. Run time polymorphism.pdf",
+      "createdAt": "2026-04-03T05:09:28.432Z"
+    },
+    {
+      "id": "1775193006824",
+      "name": "Day_15_Templates (1).pdf",
+      "sizeBytes": 490437,
+      "type": "application/pdf",
+      "url": "/uploads/Day_15_Templates (1).pdf",
+      "createdAt": "2026-04-03T05:10:06.825Z"
+    },
+    {
+      "id": "1775193226967",
+      "name": "Day_15_Templates (1).pdf",
+      "sizeBytes": 490437,
+      "type": "application/pdf",
+      "url": "/uploads/Day_15_Templates (1).pdf",
+      "createdAt": "2026-04-03T05:13:46.967Z"
+    },
+    {
+      "id": "1775194885754",
+      "name": "templates.pdf",
+      "sizeBytes": 75831,
+      "type": "application/pdf",
+      "url": "/uploads/templates.pdf",
+      "createdAt": "2026-04-03T05:41:25.754Z"
+    },
+    {
+      "id": "1775202941435",
+      "name": "templates.pdf",
+      "sizeBytes": 75831,
+      "type": "application/pdf",
+      "url": "/uploads/templates.pdf",
+      "createdAt": "2026-04-03T07:55:41.435Z"
+    },
+    {
+      "id": "1775202979549",
+      "name": "templates.pdf",
+      "sizeBytes": 75831,
+      "type": "application/pdf",
+      "url": "/uploads/templates.pdf",
+      "createdAt": "2026-04-03T07:56:19.549Z"
+    },
+    {
+      "id": "1775205001549",
+      "name": "Ref-U2.pdf",
+      "sizeBytes": 175548,
+      "type": "application/pdf",
+      "url": "/uploads/Ref-U2.pdf",
+      "createdAt": "2026-04-03T08:30:01.549Z"
+    },
+    {
+      "id": "1775205966021",
+      "name": "templates.pdf",
+      "sizeBytes": 75831,
+      "type": "application/pdf",
+      "url": "/uploads/templates.pdf",
+      "createdAt": "2026-04-03T08:46:06.021Z"
+    }
+  ],
+  "squads": [
+    {
+      "id": "1775193062001",
+      "name": "New Tactical Unit 225",
+      "mission": "Special Intel Operation",
+      "createdAt": "2026-04-03T05:11:02.001Z"
+    },
+    {
+      "id": "1775195198586",
+      "name": "New Tactical Unit 164",
+      "mission": "Special Intel Operation",
+      "createdAt": "2026-04-03T05:46:38.586Z"
+    },
+    {
+      "id": "1775199553547",
+      "name": "New Tactical Unit 687",
+      "mission": "Special Intel Operation",
+      "createdAt": "2026-04-03T06:59:13.547Z"
+    },
+    {
+      "id": "1775203424001",
+      "name": "New Tactical Unit 917",
+      "mission": "Special Intel Operation",
+      "createdAt": "2026-04-03T08:03:44.001Z"
+    }
+  ],
+  "sprints": [
+    {
+      "id": "1775203013507",
+      "topic": "Calculus Limits",
+      "createdAt": "2026-04-03T07:56:53.507Z",
+      "days": [
+        {
+          "day": 1,
+          "type": "video",
+          "title": "Concept Breakdown: Calculus Limits",
+          "completed": true,
+          "content": "Short 5-min recap video covering the theoretical foundations."
+        },
+        {
+          "day": 2,
+          "type": "problem_set",
+          "title": "Step-by-Step Problems",
+          "completed": false,
+          "content": "3 scaffolded questions starting easy and increasing in difficulty."
+        },
+        {
+          "day": 3,
+          "type": "mini_test",
+          "title": "Execution Mini-Test",
+          "completed": false,
+          "content": "A timed 10-minute sprint to verify complete mastery over Calculus Limits."
+        }
+      ]
+    }
+  ]
+}

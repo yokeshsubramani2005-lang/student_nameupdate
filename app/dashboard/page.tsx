@@ -1,3 +1,5 @@
+import Link from 'next/link';
+
 export default function DashboardPage() {
   return (
     <div className="bg-surface-container-lowest text-on-surface font-body selection:bg-primary-container/30">
@@ -30,34 +32,34 @@ export default function DashboardPage() {
 </div>
 </div>
 <nav className="flex-1 space-y-2 px-3">
-<a className="flex items-center gap-4 px-4 py-3 bg-red-500/10 text-red-500 border-l-4 border-yellow-500 duration-300 ease-out hover:translate-x-2" href="#">
+<Link className="flex items-center gap-4 px-4 py-3 bg-red-500/10 text-red-500 border-l-4 border-yellow-500 duration-300 ease-out hover:translate-x-2" href="/dashboard">
 <span className="material-symbols-outlined" data-icon="dashboard">dashboard</span>
 <span>Home</span>
-</a>
-<a className="flex items-center gap-4 px-4 py-3 text-slate-400 opacity-80 hover:translate-x-2 transition-transform duration-300" href="#">
+</Link>
+<Link className="flex items-center gap-4 px-4 py-3 text-slate-400 opacity-80 hover:translate-x-2 transition-transform duration-300" href="/materials">
 <span className="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
 <span>Materials</span>
-</a>
-<a className="flex items-center gap-4 px-4 py-3 text-slate-400 opacity-80 hover:translate-x-2 transition-transform duration-300" href="#">
+</Link>
+<Link className="flex items-center gap-4 px-4 py-3 text-slate-400 opacity-80 hover:translate-x-2 transition-transform duration-300" href="/schedule">
 <span className="material-symbols-outlined" data-icon="event_upcoming">event_upcoming</span>
 <span>Exams</span>
-</a>
-<a className="flex items-center gap-4 px-4 py-3 text-slate-400 opacity-80 hover:translate-x-2 transition-transform duration-300" href="#">
+</Link>
+<Link className="flex items-center gap-4 px-4 py-3 text-slate-400 opacity-80 hover:translate-x-2 transition-transform duration-300" href="/placement">
 <span className="material-symbols-outlined" data-icon="work_history">work_history</span>
 <span>Placement</span>
-</a>
-<a className="flex items-center gap-4 px-4 py-3 text-slate-400 opacity-80 hover:translate-x-2 transition-transform duration-300" href="#">
+</Link>
+<Link className="flex items-center gap-4 px-4 py-3 text-slate-400 opacity-80 hover:translate-x-2 transition-transform duration-300" href="/higher-study">
 <span className="material-symbols-outlined" data-icon="school">school</span>
 <span>Higher Study</span>
-</a>
-<a className="flex items-center gap-4 px-4 py-3 text-slate-400 opacity-80 hover:translate-x-2 transition-transform duration-300" href="#">
+</Link>
+<Link className="flex items-center gap-4 px-4 py-3 text-slate-400 opacity-80 hover:translate-x-2 transition-transform duration-300" href="/communities">
 <span className="material-symbols-outlined" data-icon="groups">groups</span>
 <span>Communities</span>
-</a>
-<a className="flex items-center gap-4 px-4 py-3 text-slate-400 opacity-80 hover:translate-x-2 transition-transform duration-300" href="#">
+</Link>
+<Link className="flex items-center gap-4 px-4 py-3 text-slate-400 opacity-80 hover:translate-x-2 transition-transform duration-300" href="/dashboard/progress">
 <span className="material-symbols-outlined" data-icon="query_stats">query_stats</span>
 <span>Progress</span>
-</a>
+</Link>
 </nav>
 </aside>
 {/* Main Content Canvas */}
@@ -75,12 +77,12 @@ export default function DashboardPage() {
 <h1 className="text-4xl md:text-6xl font-headline font-bold text-on-surface mb-4 leading-tight">Prepare for <span className="text-primary-container">Excellence</span></h1>
 <p className="text-on-surface-variant text-lg leading-relaxed mb-8 max-w-md">Your tactical dashboard for mastering Biophysics. Synchronize your modules and crush the semester.</p>
 <div className="flex flex-wrap gap-4">
-<button className="kinetic-gradient text-on-primary-container font-headline font-bold text-xs uppercase tracking-widest px-8 py-4 rounded-xl shadow-lg power-glow-primary active:scale-95 duration-200">
+<Link href="/materials" className="kinetic-gradient text-on-primary-container font-headline font-bold text-xs uppercase tracking-widest px-8 py-4 rounded-xl shadow-lg power-glow-primary active:scale-95 duration-200 block text-center">
                         Launch Study Session
-                    </button>
-<button className="bg-surface-container-highest text-on-surface font-headline font-bold text-xs uppercase tracking-widest px-8 py-4 rounded-xl hover:bg-surface-bright transition-colors active:scale-95 duration-200">
+                    </Link>
+<Link href="/schedule" className="bg-surface-container-highest text-on-surface font-headline font-bold text-xs uppercase tracking-widest px-8 py-4 rounded-xl hover:bg-surface-bright transition-colors active:scale-95 duration-200 block text-center">
                         View Schedule
-                    </button>
+                    </Link>
 </div>
 </div>
 </section>
@@ -93,7 +95,7 @@ export default function DashboardPage() {
 {/* SVG Circular Progress */}
 <svg className="w-full h-full -rotate-90">
 <circle className="text-secondary-container" cx="96" cy="96" fill="transparent" r="88" stroke="currentColor" strokeWidth="12"></circle>
-<circle className="text-tertiary" cx="96" cy="96" fill="transparent" r="88" stroke="currentColor" stroke-dasharray="552.92" stroke-dashoffset="138" strokeWidth="12" style={{filter: "drop-shadow(0 0 8px #e9c400)"}}></circle>
+<circle className="text-tertiary" cx="96" cy="96" fill="transparent" r="88" stroke="currentColor" strokeDasharray="552.92" strokeDashoffset="138" strokeWidth="12" style={{filter: "drop-shadow(0 0 8px #e9c400)"}}></circle>
 </svg>
 <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
 <span className="text-4xl font-headline font-bold text-tertiary">75%</span>
@@ -131,50 +133,50 @@ export default function DashboardPage() {
 </div>
 {/* Bento Grid Sections */}
 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-<div className="bg-surface-container-low p-6 rounded-2xl hover:bg-surface-container-high transition-all group cursor-pointer border border-outline-variant/5">
+<Link href="/materials" className="bg-surface-container-low p-6 rounded-2xl hover:bg-surface-container-high transition-all group cursor-pointer border border-outline-variant/5 block">
 <span className="material-symbols-outlined text-primary-container mb-4 text-3xl">inventory_2</span>
 <h4 className="font-headline font-bold text-on-surface mb-2">Materials Required</h4>
 <p className="text-xs text-on-surface-variant leading-relaxed">Check 12 pending resources for upcoming labs.</p>
-</div>
-<div className="bg-surface-container-low p-6 rounded-2xl hover:bg-surface-container-high transition-all group cursor-pointer border border-outline-variant/5">
+</Link>
+<Link href="/schedule" className="bg-surface-container-low p-6 rounded-2xl hover:bg-surface-container-high transition-all group cursor-pointer border border-outline-variant/5 block">
 <span className="material-symbols-outlined text-tertiary mb-4 text-3xl">event_upcoming</span>
 <h4 className="font-headline font-bold text-on-surface mb-2">Exams Schedule</h4>
 <p className="text-xs text-on-surface-variant leading-relaxed">Mid-semester assessments begin in 8 days.</p>
-</div>
-<div className="bg-surface-container-low p-6 rounded-2xl hover:bg-surface-container-high transition-all group cursor-pointer border border-outline-variant/5">
+</Link>
+<Link href="/placement" className="bg-surface-container-low p-6 rounded-2xl hover:bg-surface-container-high transition-all group cursor-pointer border border-outline-variant/5 block">
 <span className="material-symbols-outlined text-primary-container mb-4 text-3xl">work_history</span>
 <h4 className="font-headline font-bold text-on-surface mb-2">Placement Prep</h4>
 <p className="text-xs text-on-surface-variant leading-relaxed">Top tech firms recruiting in your department.</p>
-</div>
-<div className="bg-surface-container-low p-6 rounded-2xl hover:bg-surface-container-high transition-all group cursor-pointer border border-outline-variant/5">
+</Link>
+<Link href="/higher-study" className="bg-surface-container-low p-6 rounded-2xl hover:bg-surface-container-high transition-all group cursor-pointer border border-outline-variant/5 block">
 <span className="material-symbols-outlined text-tertiary mb-4 text-3xl">school</span>
 <h4 className="font-headline font-bold text-on-surface mb-2">Entrance Prep</h4>
 <p className="text-xs text-on-surface-variant leading-relaxed">GRE/GATE strategy sessions now open.</p>
-</div>
+</Link>
 </div>
 </main>
 {/* BottomNavBar (Mobile Only) */}
 <nav className="md:hidden bg-slate-950/90 backdrop-blur-lg border-t border-red-900/20 fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 pb-safe">
-<a className="flex flex-col items-center justify-center bg-red-600/20 text-red-400 rounded-xl px-3 py-1 scale-110 duration-150" href="#">
+<Link className="flex flex-col items-center justify-center bg-red-600/20 text-red-400 rounded-xl px-3 py-1 scale-110 duration-150" href="/dashboard">
 <span className="material-symbols-outlined" data-icon="dashboard">dashboard</span>
 <span className="font-['Plus_Jakarta_Sans'] text-[10px] uppercase tracking-widest mt-1">Home</span>
-</a>
-<a className="flex flex-col items-center justify-center text-slate-500 hover:text-red-300" href="#">
+</Link>
+<Link className="flex flex-col items-center justify-center text-slate-500 hover:text-red-300" href="/materials">
 <span className="material-symbols-outlined" data-icon="auto_stories">auto_stories</span>
 <span className="font-['Plus_Jakarta_Sans'] text-[10px] uppercase tracking-widest mt-1">Library</span>
-</a>
-<a className="flex flex-col items-center justify-center text-slate-500 hover:text-red-300" href="#">
+</Link>
+<Link className="flex flex-col items-center justify-center text-slate-500 hover:text-red-300" href="/dashboard/progress">
 <span className="material-symbols-outlined" data-icon="military_tech">military_tech</span>
 <span className="font-['Plus_Jakarta_Sans'] text-[10px] uppercase tracking-widest mt-1">Missions</span>
-</a>
-<a className="flex flex-col items-center justify-center text-slate-500 hover:text-red-300" href="#">
+</Link>
+<Link className="flex flex-col items-center justify-center text-slate-500 hover:text-red-300" href="/communities">
 <span className="material-symbols-outlined" data-icon="forum">forum</span>
 <span className="font-['Plus_Jakarta_Sans'] text-[10px] uppercase tracking-widest mt-1">Social</span>
-</a>
-<a className="flex flex-col items-center justify-center text-slate-500 hover:text-red-300" href="#">
+</Link>
+<Link className="flex flex-col items-center justify-center text-slate-500 hover:text-red-300" href="/placement">
 <span className="material-symbols-outlined" data-icon="smart_toy">smart_toy</span>
 <span className="font-['Plus_Jakarta_Sans'] text-[10px] uppercase tracking-widest mt-1">Intel</span>
-</a>
+</Link>
 </nav>
 {/* Floating AI Chatbot FAB */}
 <button className="fixed bottom-6 right-6 md:bottom-10 md:right-10 w-16 h-16 kinetic-gradient rounded-2xl shadow-[0_0_30px_rgba(255,84,78,0.4)] flex items-center justify-center text-on-primary-container group active:scale-95 duration-200 z-[60]">
