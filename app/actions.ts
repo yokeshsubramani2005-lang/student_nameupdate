@@ -1,10 +1,8 @@
 'use server'
 
-import { PrismaClient } from '@prisma/client'
+import { supabase } from '@/utils/supabase'
 import fs from 'fs'
 import path from 'path'
-
-const prisma = new PrismaClient()
 
 // Server Action to Upload Assets
 export async function uploadAsset(formData: FormData) {
@@ -23,88 +21,82 @@ export async function uploadAsset(formData: FormData) {
   fs.writeFileSync(filePath, buffer)
 
   // We need a dummy user for the relation since we don't have auth yet
-  let user = await prisma.user.findFirst()
+  let { data: user } = await supabase.from('User').select('*').limit(1).single()
+  
   if (!user) {
-    user = await prisma.user.create({ data: { name: "Test User" } })
+    const { data: newUser } = await supabase.from('User').insert({ name: "Test User" }).select().single()
+    user = newUser
   }
 
-  const asset = await prisma.asset.create({
-    data: {
-      name: file.name,
-      sizeBytes: file.size,
-      type: file.type || 'unknown',
-      url: `/uploads/${file.name}`,
-      userId: user.id
-    }
-  })
+  const { data: asset } = await supabase.from('Asset').insert({
+    name: file.name,
+    sizeBytes: file.size,
+    type: file.type || 'unknown',
+    url: `/uploads/${file.name}`,
+    userId: user.id
+  }).select().single()
 
-  return { success: true, fileName: asset.name }
+  return { success: true, fileName: asset!.name }
 }
 
 export async function initiateSquad() {
   const name = 'New Tactical Unit ' + Math.floor(Math.random() * 1000)
-  await prisma.squad.create({
-    data: {
-      name,
-      mission: 'Special Intel Operation',
-    }
+  await supabase.from('Squad').insert({
+    name,
+    mission: 'Special Intel Operation',
   })
   return { success: true }
 }
 
 export async function updateStats(semester: string, cgpa: string) {
-  let user = await prisma.user.findFirst()
+  let { data: user } = await supabase.from('User').select('*').limit(1).single()
   if (!user) {
-    user = await prisma.user.create({ data: { name: "Test User" } })
+    const { data: newUser } = await supabase.from('User').insert({ name: "Test User" }).select().single()
+    user = newUser
   }
-  await prisma.user.update({
-    where: { id: user.id },
-    data: { semester, cgpa }
-  })
+  await supabase.from('User').update({ semester, cgpa }).eq('id', user.id)
   return { success: true }
 }
 
 export async function getAssets() {
-  return await prisma.asset.findMany({ orderBy: { createdAt: 'desc' } })
+  const { data } = await supabase.from('Asset').select('*').order('createdAt', { ascending: false })
+  return data || []
 }
 
 export async function getSquads() {
-  return await prisma.squad.findMany({ orderBy: { createdAt: 'desc' } })
+  const { data } = await supabase.from('Squad').select('*').order('createdAt', { ascending: false })
+  return data || []
 }
 
 export async function getSquad(id: string) {
-  return await prisma.squad.findUnique({ where: { id } })
+  const { data } = await supabase.from('Squad').select('*').eq('id', id).single()
+  return data
 }
 
 export async function updateSquadName(id: string, newName: string) {
-  await prisma.squad.update({
-    where: { id },
-    data: { name: newName }
-  })
+  await supabase.from('Squad').update({ name: newName }).eq('id', id)
   return { success: true }
 }
 
 export async function generateSprint(topic: string) {
-  const sprint = await prisma.sprint.create({
-    data: {
-      topic,
-      days: {
-        create: [
-          { dayNumber: 1, topic: "Concept Breakdown: " + topic, status: "pending", description: "Short 5-min recap video covering the theoretical foundations.", icon: "video" },
-          { dayNumber: 2, topic: "Step-by-Step Problems", status: "locked", description: "3 scaffolded questions starting easy and increasing in difficulty.", icon: "problem_set" },
-          { dayNumber: 3, topic: "Execution Mini-Test", status: "locked", description: "A timed 10-minute sprint to verify complete mastery over " + topic + ".", icon: "mini_test" }
-        ]
-      }
-    },
-    include: { days: true }
-  })
+  const { data: sprint } = await supabase.from('Sprint').insert({
+    topic
+  }).select().single()
+  
+  const daysData = [
+    { sprintId: sprint.id, dayNumber: 1, topic: "Concept Breakdown: " + topic, status: "pending", description: "Short 5-min recap video covering the theoretical foundations.", icon: "video" },
+    { sprintId: sprint.id, dayNumber: 2, topic: "Step-by-Step Problems", status: "locked", description: "3 scaffolded questions starting easy and increasing in difficulty.", icon: "problem_set" },
+    { sprintId: sprint.id, dayNumber: 3, topic: "Execution Mini-Test", status: "locked", description: "A timed 10-minute sprint to verify complete mastery over " + topic + ".", icon: "mini_test" }
+  ]
+  
+  const { data: days } = await supabase.from('SprintDay').insert(daysData).select()
   
   // Map back to the legacy format we were using in UI
   return {
     id: sprint.id,
     topic: sprint.topic,
     createdAt: sprint.createdAt,
-    days: sprint.days.map((d: any) => ({
+    days: (days || []).map((d: any) => ({
       day: d.dayNumber,
       title: d.topic,
       completed: d.status === 'completed',
@@ -114,12 +106,16 @@ export async function generateSprint(topic: string) {
 }
 
 export async function getSprints() {
-  const sprints = await prisma.sprint.findMany({ include: { days: true }, orderBy: { createdAt: 'desc' } })
-  return sprints.map((s: any) => ({
+  const { data: sprints } = await supabase.from('Sprint').select(`
+    *,
+    SprintDay (*)
+  `).order('createdAt', { ascending: false })
+  
+  return (sprints || []).map((s: any) => ({
     id: s.id,
     topic: s.topic,
     createdAt: s.createdAt,
-    days: s.days.map((d: any) => ({
+    days: (s.SprintDay || []).map((d: any) => ({
       day: d.dayNumber,
       title: d.topic,
       completed: d.status === 'completed',
@@ -129,13 +125,17 @@ export async function getSprints() {
 }
 
 export async function getSprint(id: string) {
-  const s = await prisma.sprint.findUnique({ where: { id }, include: { days: true } })
+  const { data: s } = await supabase.from('Sprint').select(`
+    *,
+    SprintDay (*)
+  `).eq('id', id).single()
+  
   if (!s) return null;
   return {
     id: s.id,
     topic: s.topic,
     createdAt: s.createdAt,
-    days: s.days.map((d: any) => ({
+    days: (s.SprintDay || []).map((d: any) => ({
       day: d.dayNumber,
       title: d.topic,
       completed: d.status === 'completed',
@@ -145,14 +145,10 @@ export async function getSprint(id: string) {
 }
 
 export async function advanceSprintDay(id: string, day: number) {
-  const sprintDay = await prisma.sprintDay.findFirst({
-    where: { sprintId: id, dayNumber: day }
-  });
+  const { data: sprintDay } = await supabase.from('SprintDay').select('*').eq('sprintId', id).eq('dayNumber', day).limit(1).single()
+  
   if (sprintDay) {
-    await prisma.sprintDay.update({
-      where: { id: sprintDay.id },
-      data: { status: 'completed' }
-    });
+    await supabase.from('SprintDay').update({ status: 'completed' }).eq('id', sprintDay.id)
   }
   return { success: true }
 }
@@ -175,9 +171,10 @@ export async function askSquadAI(question: string) {
 }
 
 export async function getUserProfile() {
-  let user = await prisma.user.findFirst()
+  let { data: user } = await supabase.from('User').select('*').limit(1).single()
   if (!user) {
-    user = await prisma.user.create({ data: { name: "New Cadet" } })
+    const { data: newUser } = await supabase.from('User').insert({ name: "New Cadet" }).select().single()
+    user = newUser
   }
   return user;
 }
