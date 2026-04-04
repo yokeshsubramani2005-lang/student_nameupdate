@@ -1,5 +1,23 @@
+"use client";
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { useState } from 'react';
+import { updateUserDepartment } from '../actions';
+import { UNIVERSITIES } from '@/lib/university-config';
+
 export default function LoginPage() {
+  const router = useRouter();
+  const [department, setDepartment] = useState('CSE');
+  const [isLoggingIn, setIsLoggingIn] = useState(false);
+
+  const departments = Object.keys(UNIVERSITIES.SVCE.departments);
+
+  const handleLogin = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsLoggingIn(true);
+    await updateUserDepartment(department);
+    router.push('/dashboard');
+  };
   return (
     <div className="bg-surface-container-lowest text-on-surface min-h-screen flex flex-col items-center justify-center relative overflow-hidden hero-gradient">
       
@@ -26,7 +44,7 @@ export default function LoginPage() {
 <div className="bg-surface-container-low rounded-xl p-8 shadow-2xl relative overflow-hidden">
 {/* Ghost Border Fallback */}
 <div className="absolute inset-0 border border-outline-variant opacity-15 rounded-xl pointer-events-none"></div>
-<form className="space-y-6">
+<form className="space-y-6" onSubmit={handleLogin}>
 {/* User ID Field */}
 <div className="space-y-2">
 <label className="block text-sm font-label font-medium tracking-wider text-on-surface-variant uppercase ml-1" htmlFor="user-id">
@@ -56,11 +74,39 @@ export default function LoginPage() {
 <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-tertiary transition-all duration-300 peer-focus:w-full shadow-[0_0_8px_rgba(233,196,0,0.6)]"></div>
 </div>
 </div>
+{/* Department Field */}
+<div className="space-y-2">
+<label className="block text-sm font-label font-medium tracking-wider text-on-surface-variant uppercase ml-1" htmlFor="department">
+    Department
+</label>
+<div className="relative group">
+<div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+<span className="material-symbols-outlined text-outline text-lg">domain</span>
+</div>
+<select 
+  className="w-full bg-surface-container-highest border-none rounded-xl py-4 pl-12 pr-4 text-on-surface focus:ring-0 focus:ring-offset-0 transition-all duration-300 peer appearance-none" 
+  id="department" 
+  value={department}
+  onChange={(e) => setDepartment(e.target.value)}
+>
+  {departments.map(dept => (
+    <option key={dept} value={dept}>{dept}</option>
+  ))}
+</select>
+<div className="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none">
+<span className="material-symbols-outlined text-outline text-lg">expand_more</span>
+</div>
+<div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-tertiary transition-all duration-300 peer-focus:w-full shadow-[0_0_8px_rgba(233,196,0,0.6)]"></div>
+</div>
+</div>
+
 {/* Login Button */}
-<Link href="/dashboard" className="w-full group relative flex justify-center items-center py-4 bg-gradient-to-br from-primary to-primary-container rounded-xl shadow-[0_0_20px_rgba(255,179,173,0.2)] hover:shadow-[0_0_30px_rgba(255,84,78,0.4)] active:scale-[0.98] transition-all duration-200">
-<span className="relative z-10 font-headline font-bold text-on-primary-container tracking-widest text-lg uppercase">Login</span>
+<button type="submit" disabled={isLoggingIn} className="w-full group relative flex justify-center items-center py-4 bg-gradient-to-br from-primary to-primary-container rounded-xl shadow-[0_0_20px_rgba(255,179,173,0.2)] hover:shadow-[0_0_30px_rgba(255,84,78,0.4)] active:scale-[0.98] transition-all duration-200 disabled:opacity-50">
+<span className="relative z-10 font-headline font-bold text-on-primary-container tracking-widest text-lg uppercase">
+  {isLoggingIn ? 'Authenticating...' : 'Login'}
+</span>
 <div className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity rounded-xl"></div>
-</Link>
+</button>
 </form>
 {/* Biometric / Alternative Logic */}
 <div className="mt-8 flex items-center gap-4">

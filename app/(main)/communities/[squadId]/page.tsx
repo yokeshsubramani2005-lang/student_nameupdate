@@ -1,7 +1,7 @@
 "use client";
 import Link from 'next/link';
 import { use, useState, useEffect } from 'react';
-import { getAssets, getSquad, updateSquadName, askSquadAI } from '../../actions';
+import { getAssets, getSquad, updateSquadName, askSquadAI } from '../../../actions';
 
 export default function SquadDetails({ params }: { params: Promise<{ squadId: string }> }) {
   const { squadId } = use(params);

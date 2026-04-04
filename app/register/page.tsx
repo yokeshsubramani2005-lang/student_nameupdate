@@ -1,5 +1,23 @@
+"use client";
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { useState } from 'react';
+import { updateUserDepartment } from '../actions';
+import { UNIVERSITIES } from '@/lib/university-config';
+
 export default function RegisterPage() {
+  const router = useRouter();
+  const [department, setDepartment] = useState('CSE');
+  const [isRegistering, setIsRegistering] = useState(false);
+
+  const departments = Object.keys(UNIVERSITIES.SVCE.departments);
+
+  const handleRegister = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsRegistering(true);
+    await updateUserDepartment(department);
+    router.push('/dashboard');
+  };
   return (
     <div className="bg-background text-on-background font-body min-h-screen hero-gradient selection:bg-primary/30">
       
@@ -38,7 +56,7 @@ export default function RegisterPage() {
 <h2 className="font-headline text-3xl font-bold tracking-tight mb-2 uppercase">Create Account</h2>
 <p className="text-on-surface-variant font-medium">Equip yourself with the ultimate tactical HUD.</p>
 </header>
-<form className="space-y-6">
+<form className="space-y-6" onSubmit={handleRegister}>
 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
 <div className="space-y-2 group">
 <label className="block text-xs font-bold tracking-[0.1em] text-on-surface-variant uppercase ml-1">Full Name</label>
@@ -57,17 +75,26 @@ export default function RegisterPage() {
 </div>
 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
 <div className="space-y-2 group">
-<label className="block text-xs font-bold tracking-[0.1em] text-on-surface-variant uppercase ml-1">College</label>
+<label className="block text-xs font-bold tracking-[0.1em] text-on-surface-variant uppercase ml-1">University</label>
 <div className="relative kinetic-border">
 <span className="absolute left-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline text-xl group-focus-within:text-tertiary transition-colors">school</span>
-<input className="w-full bg-surface-container-highest border-none rounded-xl py-4 pl-12 pr-4 text-on-surface placeholder:text-outline/50 focus:ring-0 focus:bg-surface-bright transition-all" placeholder="Empire State University" type="text"/>
+<input className="w-full bg-surface-container-highest border-none rounded-xl py-4 pl-12 pr-4 text-on-surface focus:ring-0 focus:bg-surface-bright transition-all cursor-not-allowed text-zinc-500" value={UNIVERSITIES.SVCE.name} disabled type="text"/>
 </div>
 </div>
 <div className="space-y-2 group">
 <label className="block text-xs font-bold tracking-[0.1em] text-on-surface-variant uppercase ml-1">Department</label>
 <div className="relative kinetic-border">
-<span className="absolute left-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline text-xl group-focus-within:text-tertiary transition-colors">biotech</span>
-<input className="w-full bg-surface-container-highest border-none rounded-xl py-4 pl-12 pr-4 text-on-surface placeholder:text-outline/50 focus:ring-0 focus:bg-surface-bright transition-all" placeholder="Biophysics" type="text"/>
+<span className="absolute left-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline text-xl group-focus-within:text-tertiary transition-colors">domain</span>
+<select 
+  className="w-full bg-surface-container-highest border-none rounded-xl py-4 pl-12 pr-10 text-on-surface focus:ring-0 focus:bg-surface-bright transition-all appearance-none" 
+  value={department}
+  onChange={(e) => setDepartment(e.target.value)}
+>
+  {departments.map(dept => (
+    <option key={dept} value={dept}>{dept}</option>
+  ))}
+</select>
+<span className="absolute right-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline text-xl pointer-events-none">expand_more</span>
 </div>
 </div>
 </div>
@@ -80,12 +107,14 @@ export default function RegisterPage() {
 </div>
 </div>
 <div className="pt-6">
-<Link href="/dashboard" className="w-full group relative overflow-hidden bg-gradient-to-br from-primary to-primary-container p-px rounded-xl transition-all hover:scale-[1.02] active:scale-95 shadow-[0_8px_20px_rgba(255,84,78,0.3)] block">
+<button type="submit" disabled={isRegistering} className="w-full group relative overflow-hidden bg-gradient-to-br from-primary to-primary-container p-px rounded-xl transition-all hover:scale-[1.02] active:scale-95 shadow-[0_8px_20px_rgba(255,84,78,0.3)] block disabled:opacity-50">
 <div className="relative bg-transparent py-4 rounded-[11px] flex items-center justify-center gap-3">
-<span className="font-headline font-extrabold tracking-[0.2em] text-on-primary-container">SIGN UP</span>
+<span className="font-headline font-extrabold tracking-[0.2em] text-on-primary-container">
+  {isRegistering ? 'CREATING ACCOUNT...' : 'SIGN UP'}
+</span>
 <span className="material-symbols-outlined text-on-primary-container group-hover:translate-x-1 transition-transform">bolt</span>
 </div>
-</Link>
+</button>
 </div>
 </form>
 <footer className="mt-10 flex flex-col items-center gap-6">
